@@ -195,10 +195,10 @@ const ENVISION_LIGHT_GREY = '#E6E6E6'
 const ENVISION_FONT =
   "'Helvetica Neue', Helvetica, Arial, sans-serif"
 
-// Vercel auto-sets VERCEL_PROJECT_PRODUCTION_URL to the canonical
-// production alias (envsn-com.vercel.app while DNS for envsn.com is
-// still parked at GoDaddy). NEXT_PUBLIC_SITE_URL overrides for the
-// eventual envsn.com cutover.
+// The original setup note described envsn.com DNS as parked at GoDaddy.
+// Live routing is now on Vercel (checked 2027-01-01; see README).
+// NEXT_PUBLIC_SITE_URL overrides VERCEL_PROJECT_PRODUCTION_URL;
+// without either, use https://envsn-com.vercel.app for the email logo.
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
