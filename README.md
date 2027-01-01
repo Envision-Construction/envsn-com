@@ -15,7 +15,7 @@ Self-managed marketing site for Envision Construction. Replaces the previous HSS
 git clone git@github.com:Envision-Construction/envsn-com.git
 cd envsn-com
 npm install
-cp .env.example .env.local   # then fill in keys
+# create .env.local with the variables listed under "Environment variables"
 npm run dev
 ```
 
@@ -30,15 +30,20 @@ envsn-com/
 ├─ src/
 │  ├─ app/
 │  │  ├─ layout.tsx             # Root layout — global metadata + viewport
-│  │  ├─ page.tsx               # Home (data from Sanity homePage singleton)
-│  │  ├─ pre-construction/      # /pre-construction route
+│  │  ├─ icon.png, apple-icon.png, favicon.ico  # Site icons (Next file conventions)
+│  │  ├─ (site)/                # Public pages, wrapped in the site Header and Footer
+│  │  │  ├─ layout.tsx
+│  │  │  ├─ page.tsx            # Home (data from Sanity homePage singleton)
+│  │  │  └─ pre-construction/   # /pre-construction route
 │  │  ├─ studio/[[...tool]]/    # Embedded Sanity Studio at /studio
 │  │  └─ actions/
 │  │     └─ contact.ts          # Contact form server action (Resend + Turnstile)
+│  ├─ components/               # Header, Footer, ContactForm and the page sections
 │  └─ sanity/
 │     ├─ env.ts                 # Env var validation
 │     ├─ client.ts              # Read-only Sanity client (CDN-cached)
-│     ├─ image.ts               # @sanity/image-url builder
+│     ├─ queries.ts             # GROQ queries for the two pages and the footer
+│     ├─ image.ts               # @sanity/image-url builder (no page calls it yet)
 │     └─ schemas/
 │        ├─ index.ts            # Schema barrel
 │        ├─ siteSettings.ts     # Singleton — logo, address, email, etc.
@@ -46,24 +51,27 @@ envsn-com/
 │        ├─ preConstructionPage.ts  # Singleton
 │        ├─ teamMember.ts       # Repeatable — Avi, David, Zach, Adam, Donald
 │        └─ sector.ts           # Repeatable — Multifamily, Hospitality, etc.
-├─ .env.example                 # Documented env-var template
+├─ public/                      # Static images (uploads/) and videos served as-is
 └─ .env.local                   # Local secrets (gitignored)
 ```
 
 ## Environment variables
 
-See `.env.example` for the full list. The site builds without any of them; the form is what requires Resend + Turnstile.
+The variables below are the full list. No `.env.example` is committed (`.gitignore` ignores every `.env*` file). Every build needs the two `NEXT_PUBLIC_SANITY_*` values: `src/sanity/env.ts` throws at import without them. The contact form also needs the two Turnstile keys, the Resend key and the two lead addresses: without the site key it shows "CAPTCHA not configured", without the secret every submission fails the CAPTCHA check, and without the Resend key or an address it answers "not yet configured".
 
 | Variable | Required for | Where to get it |
 |---|---|---|
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | All site builds | Sanity → Manage → Project (`1p12t4ew`) |
 | `NEXT_PUBLIC_SANITY_DATASET` | All site builds | `production` |
-| `SANITY_API_TOKEN` | Draft mode | sanity.io/manage → API → Tokens |
+| `NEXT_PUBLIC_SANITY_API_VERSION` | Optional | Defaults to `2024-10-01` (`src/sanity/env.ts`) |
+| `SANITY_API_TOKEN` | Nothing yet: no code reads it (draft mode is not built) | sanity.io/manage → API → Tokens |
 | `RESEND_API_KEY` | Contact form | resend.com (verify envsn.com sending domain first) |
 | `LEADS_EMAIL_TO` | Contact form | Currently `dtomic@envsn.com`; will move to `leads@envsn.com` |
 | `LEADS_EMAIL_FROM` | Contact form | `noreply@envsn.com` (must be verified at Resend) |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Contact form | Cloudflare → Turnstile → Add site |
 | `TURNSTILE_SECRET_KEY` | Contact form | Same — server-side counterpart |
+| `LEADS_EMAIL_TO_<SOURCE>`, `LEADS_EMAIL_FROM_<SOURCE>` | Optional per-form override | `<SOURCE>` is the form's `source` uppercased with non-alphanumerics removed: `CONSTRUCTION` (home), `PRECONSTRUCTION` (pre-construction). Unset falls back to the two defaults above |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Site origin. The root layout uses it for metadata (default `https://envsn.com`); the inquiry email uses it for its logo link (default: Vercel's production URL) |
 
 ## Content editing
 
