@@ -98,7 +98,7 @@ Vercel team: [`envision-construction`](https://vercel.com/envision-construction)
 
 1. In Vercel, **Import Project** → select this GitHub repo
 2. Framework Preset: Next.js (auto-detected)
-3. Add the env vars from `.env.example` to **Project Settings → Environment Variables**
+3. Add the env vars from [Environment variables](#environment-variables) to **Project Settings → Environment Variables**
 4. Set custom domain `envsn.com` in **Project Settings → Domains** — Vercel will tell you what DNS record to add at GoDaddy
 
 ### Cutover from HSS to Vercel
