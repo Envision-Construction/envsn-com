@@ -32,8 +32,11 @@ type PreConstructionPage = {
 
 // Fallback service cards mirror the four sections that exist on the legacy
 // site, each paired with its captured looping background video plus the
-// expanded heading + body copy. Once the preConstructionPage singleton is
-// seeded in Sanity, these defaults are replaced by editor-provided content.
+// expanded heading + body copy. A nonempty CMS services array replaces
+// these defaults. PreconSites renders its titles and video/poster URLs;
+// CMS eyebrow, headingLine1 and body are not consumed. Expanded headings
+// and paragraphs require headingBold/headingRest and bodyParagraphs from
+// these fallback cards; headingLine2 alone does not render a heading.
 const FALLBACK_SERVICES = [
   {
     title: '3D Site Mapping',

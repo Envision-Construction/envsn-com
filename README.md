@@ -57,7 +57,7 @@ envsn-com/
 
 ## Environment variables
 
-These are the variables you set. `src/app/actions/contact.ts` also reads `VERCEL_PROJECT_PRODUCTION_URL`, which Vercel provides for the inquiry email logo origin when `NEXT_PUBLIC_SITE_URL` is unset; if neither is set, it uses `https://envsn-com.vercel.app`. No `.env.example` is committed (`.gitignore` ignores every `.env*` file). Every build needs `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET`: `src/sanity/env.ts` throws at import without them. The contact form also needs the two Turnstile keys, the Resend key and the two lead addresses: without the site key it shows "CAPTCHA not configured", without the secret every submission fails the CAPTCHA check, and without the Resend key or an address it answers "not yet configured".
+These are the variables you set. `src/app/actions/contact.ts` also reads `VERCEL_PROJECT_PRODUCTION_URL`, used for the inquiry email logo origin when `NEXT_PUBLIC_SITE_URL` is unset; if neither is set, it uses `https://envsn-com.vercel.app`. No `.env.example` is committed (`.gitignore` ignores every `.env*` file). Every build needs `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET`: `src/sanity/env.ts` throws at import without them. The contact form also needs the two Turnstile keys, the Resend key and sending/recipient addresses (per-source overrides or defaults). Without the site key it shows "CAPTCHA not configured"; without the secret every submission fails the CAPTCHA check. After a valid CAPTCHA, a missing Resend key or selected address produces "not yet configured".
 
 | Variable | Required for | Where to get it |
 |---|---|---|
@@ -71,7 +71,7 @@ These are the variables you set. `src/app/actions/contact.ts` also reads `VERCEL
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Contact form | Cloudflare → Turnstile → Add site |
 | `TURNSTILE_SECRET_KEY` | Contact form | Same — server-side counterpart |
 | `LEADS_EMAIL_TO_<SOURCE>`, `LEADS_EMAIL_FROM_<SOURCE>` | Optional per-form override | `<SOURCE>` is the form's `source` uppercased with non-alphanumerics removed: `CONSTRUCTION` (home), `PRECONSTRUCTION` (pre-construction). Unset falls back to the two defaults above |
-| `NEXT_PUBLIC_SITE_URL` | Optional | Site origin. The root layout uses it for metadata (default `https://envsn.com`); the inquiry email uses it for its logo link (default: Vercel's production URL) |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Site origin. The root layout uses it for metadata (default `https://envsn.com`); the inquiry email uses it for its logo link (fallback: `VERCEL_PROJECT_PRODUCTION_URL`, then `https://envsn-com.vercel.app`) |
 
 ## Content editing
 
@@ -90,11 +90,11 @@ Repeatable types:
 
 ## Deployment
 
-The site auto-deploys to Vercel on every push to `main`. These are production deployments on the company domain, which already serves this app. Each pull request gets its own preview URL.
+The site auto-deploys to Vercel on every push to `main`. Each pull request gets its own preview URL.
 
 Vercel team: [`envision-construction`](https://vercel.com/envision-construction)
 
-### Original first-time setup (already completed for production)
+### First-time setup
 
 1. In Vercel, **Import Project** → select this GitHub repo
 2. Framework Preset: Next.js (auto-detected)
@@ -115,14 +115,14 @@ The original plan referenced these files under `~/Downloads/` on the migration a
 - `ENVSN_DOT_COM_PHASE_0_RECON.md`: DNS audit, site inventory, brand alignment gaps
 - `envsn_site_mirror/MANIFEST.md`: captured HTML, CSS, media, and screenshots from the legacy site (~470 MB)
 
-Historical phase outline, with observed deployment status updated on 2027-01-01:
+Historical phase outline; only the Phase 2 deployment and Phase 4 routing status were checked on 2027-01-01:
 
-1. **Phase 0 (recorded complete)**: Recon, asset mirror, vendor identification (HSS).
-2. **Phase 1 (skipped)**: DNS migration to Cloudflare. We chose to keep DNS at GoDaddy.
+1. **Phase 0 (complete)** — Recon, asset mirror, vendor identification (HSS)
+2. **Phase 1 (skipped)** — DNS migration to Cloudflare. We chose to keep DNS at GoDaddy.
 3. **Phase 2 (site deployed)**: Build new site on Vercel + Sanity. Previously recorded as "in progress"; the app is now live, with the CMS rendering limitations described above.
-4. **Phase 3 (owner confirmation needed)**: Content migration, originally scoped as light with only two pages of source content. Serving the app does not establish full content acceptance.
+4. **Phase 3** — Content migration (light — only 2 pages of source content)
 5. **Phase 4 (cutover complete)**: Originally planned as one A-record change at GoDaddy. Live routing is confirmed; the owner must confirm the cutover date.
-6. **Phase 5-6 (owner confirmation needed)**: Stabilize and offboard HSS. Live routing does not establish vendor offboarding or stabilization completion.
+6. **Phase 5–6** — Stabilize and offboard HSS
 
 ## Decision log
 
