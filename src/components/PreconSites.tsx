@@ -26,21 +26,6 @@ function easeOutCubic(t: number) {
   return 1 - Math.pow(1 - t, 3)
 }
 
-function animateScrollTo(targetY: number, duration: number) {
-  if (typeof window === 'undefined') return
-  const startY = window.scrollY
-  const diff = targetY - startY
-  if (Math.abs(diff) < 1) return
-  const startTime = performance.now()
-  const step = (now: number) => {
-    const t = Math.min(1, (now - startTime) / duration)
-    const eased = easeOutCubic(t)
-    window.scrollTo(0, startY + diff * eased)
-    if (t < 1) requestAnimationFrame(step)
-  }
-  requestAnimationFrame(step)
-}
-
 /**
  * Stacked, full-width video panels for the Pre-Construction page.
  *
