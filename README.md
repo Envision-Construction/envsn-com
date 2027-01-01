@@ -79,7 +79,7 @@ Sanity holds the content model, but the site renders only some of its fields and
 
 Content model singletons (one of each, never delete):
 
-- **Site Settings**: the schema includes logos, favicon, contact details and careers URL. Only `contactPhone` and `address` currently affect the site, through `src/components/Footer.tsx`. The fetched `contactEmail` is not rendered. Header and mobile logos are defined in `src/components/Header.tsx` and `src/components/MobileMenu.tsx`; the footer logo is defined in `src/components/Footer.tsx`. Site icons come from `src/app/icon.png`, `src/app/apple-icon.png` and `src/app/favicon.ico`. The careers URL is hard-coded in both `src/components/Header.tsx` (also passed to `MobileMenu`) and `src/components/SearchOverlay.tsx`; the schema also has an unused `careersUrl` initial value. Changing these unused Site Settings fields in Studio has no effect on the site.
+- **Site Settings**: the schema includes logos, favicon, contact details and careers URL. Only `contactPhone` and `address` currently affect the public site, through `src/components/Footer.tsx`. The fetched `contactEmail` is not rendered. Header and mobile logos are defined in `src/components/Header.tsx` and `src/components/MobileMenu.tsx`; the footer logo is defined in `src/components/Footer.tsx`. Site icons come from `src/app/icon.png`, `src/app/apple-icon.png` and `src/app/favicon.ico`. The careers URL is hard-coded in both `src/components/Header.tsx` (also passed to `MobileMenu`) and `src/components/SearchOverlay.tsx`; the schema's `careersUrl` initial value does not control those links. Changing these unused Site Settings fields in Studio has no effect on the site.
 - **Home Page**: the model organizes fields by Hero / About / Diversity / Technology / Expertise / People / Contact / SEO. The page reads selected fields in `src/app/(site)/page.tsx`. The hero heading lives in `src/components/HeroTagline.tsx`; the testimonial and contact paragraph live in `src/app/(site)/page.tsx`. The contact heading does read `contactHeading`, but the contact paragraph does not read `contactBody`.
 - **Pre-Construction Page**: the model includes hero, service cards, closing CTA and SEO fields. `src/app/(site)/pre-construction/page.tsx` selects CMS services when present, otherwise its four fallback cards. `src/components/PreconSites.tsx` renders titles and video/poster URLs, but does not read the CMS card fields `eyebrow`, `headingLine1` or `body`. Expanded first-line headings and paragraphs use `headingBold`, `headingRest` and `bodyParagraphs`, supplied by the fallback cards rather than those CMS fields. Even `headingLine2` appears only when `headingBold` or `headingRest` is present, so the fetched CMS service fields alone do not produce the expanded heading or body.
 
@@ -109,11 +109,11 @@ Historical cutover plan: Phase 4 called for changing the `envsn.com` A record at
 
 ## Migration plan
 
-The original plan referenced these files under `~/Downloads/` on the migration author's machine. They are not in this repository and were absent on this verification host on 2027-01-01; obtain the original records from the owner if needed:
+The base README referenced these files under `~/Downloads/`. They are not in this repository and were absent on this verification host on 2027-01-01; obtain the original records from the owner if needed:
 
-- `ENVSN_DOT_COM_MIGRATION_PLAN.md`: phase-by-phase plan
-- `ENVSN_DOT_COM_PHASE_0_RECON.md`: DNS audit, site inventory, brand alignment gaps
-- `envsn_site_mirror/MANIFEST.md`: captured HTML, CSS, media, and screenshots from the legacy site (~470 MB)
+- `ENVSN_DOT_COM_MIGRATION_PLAN.md` — phase-by-phase plan
+- `ENVSN_DOT_COM_PHASE_0_RECON.md` — DNS audit, site inventory, brand alignment gaps
+- `envsn_site_mirror/MANIFEST.md` — captured HTML, CSS, media, and screenshots from the legacy site (~470 MB)
 
 Historical phase outline; only the Phase 2 deployment and Phase 4 routing status were checked on 2027-01-01:
 
